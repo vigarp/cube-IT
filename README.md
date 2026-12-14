@@ -1,5 +1,11 @@
 # CUBE-IT 2026 — Official Tech Expo & Merch Catalog
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vigarp_cube-IT&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vigarp_cube-IT)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=vigarp_cube-IT&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=vigarp_cube-IT)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=vigarp_cube-IT&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=vigarp_cube-IT)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=vigarp_cube-IT&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=vigarp_cube-IT)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=vigarp_cube-IT&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=vigarp_cube-IT)
+
 **Live Demo:** https://cube-it.vigarp.web.id
 
 Aplikasi web **CUBE-IT 2026** berbasis Laravel untuk katalog resmi merchandise pameran teknologi Fakultas Ilmu Komputer (FILKOM) Universitas Pamulang (*inspired from Google Developer Groups (GDG)*). Project ini terdiri dari dua bagian halaman utama, yaitu **halaman publik** (tanpa login) untuk menampilkan katalog merchandise beserta pencarian dan filter dinamis, serta **halaman admin** (wajib login) untuk manajemen konten data merchandise dan cetak laporan PDF.
