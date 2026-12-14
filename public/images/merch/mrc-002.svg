@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#F1F3F4"/>
+  <circle cx="120" cy="110" r="60" fill="#EA4335" fill-opacity="0.1"/>
+  <path d="M180 280C180 190 245 140 320 140C395 140 460 190 460 280H180Z" fill="#202124" stroke="#EA4335" stroke-width="5"/>
+  <path d="M160 280H495C510 280 520 302 495 316C450 338 220 342 155 316C138 308 144 280 160 280Z" fill="#EA4335"/>
+  <circle cx="320" cy="136" r="10" fill="#EA4335"/>
+  <path d="M275 215C295 198 345 198 365 215" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M292 232C306 220 334 220 348 232" stroke="#FBBC05" stroke-width="4" stroke-linecap="round"/>
+  <text x="320" y="264" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="1.5">ZERO LATENCY 6G</text>
+  <text x="320" y="388" text-anchor="middle" fill="#5F6368" font-family="Arial, sans-serif" font-size="14" font-weight="600">6G NETWORK FAIR TRUCKER HAT</text>
+</svg>
