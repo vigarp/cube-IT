@@ -49,3 +49,32 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build-and-push
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-cube-it
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy to Glasgow VPS
+        env:
+          GLASGOW_HOST: ${{ secrets.GLASGOW_HOST }}
+          GLASGOW_USER: ${{ secrets.GLASGOW_USER }}
+          GLASGOW_SSH_KEY: ${{ secrets.GLASGOW_SSH_KEY }}
+          GLASGOW_SSH_KNOWN_HOSTS: ${{ secrets.GLASGOW_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$GLASGOW_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$GLASGOW_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key \
+            -o UserKnownHostsFile=~/.ssh/known_hosts \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            -o ConnectTimeout=15 \
+            "${GLASGOW_USER}@${GLASGOW_HOST}"
