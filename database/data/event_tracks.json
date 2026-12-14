@@ -1,0 +1,47 @@
+[
+    {
+        "name": "CUBE-IT 2026: Main Event",
+        "short_name": "Main Event",
+        "slug": "main-event",
+        "slogan": "Official main stage merchandise for CUBE-IT 2026.",
+        "accent_color": "#4285F4",
+        "show_as_pillar": false,
+        "sort_order": 1
+    },
+    {
+        "name": "CUBE-IT 2026: Computing",
+        "short_name": "Computing",
+        "slug": "computing",
+        "slogan": "Politely retiring legacy encryption, one qubit at a time.",
+        "accent_color": "#4285F4",
+        "show_as_pillar": true,
+        "sort_order": 2
+    },
+    {
+        "name": "CUBE-IT 2026: Utility & Energy",
+        "short_name": "Utility & Energy",
+        "slug": "utility-energy",
+        "slogan": "Clean, affordable baseload power—minus the superpower geopolitics.",
+        "accent_color": "#ECB200",
+        "show_as_pillar": true,
+        "sort_order": 3
+    },
+    {
+        "name": "CUBE-IT 2026: Beyond Connectivity",
+        "short_name": "Beyond Connectivity",
+        "slug": "beyond-connectivity",
+        "slogan": "Light-speed data—even when the entire campus connects at once.",
+        "accent_color": "#EA4335",
+        "show_as_pillar": true,
+        "sort_order": 4
+    },
+    {
+        "name": "CUBE-IT 2026: Earth Orbit",
+        "short_name": "Earth Orbit",
+        "slug": "earth-orbit",
+        "slogan": "The cloud was a metaphor—until we actually put servers in orbit.",
+        "accent_color": "#34A853",
+        "show_as_pillar": true,
+        "sort_order": 5
+    }
+]

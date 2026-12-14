@@ -74,6 +74,13 @@
                 <span>Data Merchandise</span>
             </a>
             <a
+                class="nav-link {{ request()->routeIs('admin.tracks.*') ? 'active' : '' }}"
+                href="{{ route('admin.tracks.index') }}"
+            >
+                <i class="bi bi-tags" aria-hidden="true"></i>
+                <span>Event Tracks</span>
+            </a>
+            <a
                 class="nav-link"
                 href="{{ route('admin.merchandises.pdf') }}"
                 target="_blank"
@@ -117,6 +124,13 @@
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
             </div>
         @endif

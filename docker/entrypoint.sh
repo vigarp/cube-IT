@@ -28,6 +28,18 @@ fi
 
 php artisan migrate --force --no-interaction
 
+TRACK_COUNT=$(php -r '
+    require "vendor/autoload.php";
+    $app = require "bootstrap/app.php";
+    $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    echo App\Models\EventTrack::count();
+' 2>/dev/null || echo "0")
+
+if [[ "${TRACK_COUNT}" == "0" ]]; then
+    echo "Seeding initial CUBE-IT 2026 event tracks..."
+    php artisan db:seed --class=EventTrackSeeder --force --no-interaction
+fi
+
 ITEM_COUNT=$(php -r '
     require "vendor/autoload.php";
     $app = require "bootstrap/app.php";

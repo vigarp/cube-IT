@@ -131,7 +131,9 @@ class Merchandise extends Model
 
     public function getTrackAccentAttribute(): string
     {
-        return self::TRACK_ACCENTS[$this->event_terkait] ?? '#4285F4';
+        $accents = EventTrack::accentMap();
+
+        return $accents[$this->event_terkait] ?? '#4285F4';
     }
 
     /**

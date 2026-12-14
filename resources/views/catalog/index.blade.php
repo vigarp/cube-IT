@@ -62,156 +62,142 @@
     </section>
 
     {{-- Event Tracks Overview --}}
-    <section
-        class="py-5 border-bottom"
-        id="event-tracks"
-        style="border-color: var(--cube-border) !important;"
-    >
-        <div class="container gdg-catalog-container">
-            <div class="row g-3">
-                @php
-                    $pillars = [
-                        [
-                            'key' => 'computing',
-                            'slug' => 'computing',
-                            'title' => 'Computing',
-                            'track' => 'CUBE-IT 2026: Computing',
-                            'color' => '#4285F4',
-                            'cardClass' => 'gdg-track-card-quantum',
-                            'desc' => 'Politely retiring legacy encryption, one qubit at a time.',
-                        ],
-                        [
-                            'key' => 'utility',
-                            'slug' => 'utility-energy',
-                            'title' => 'Utility & Energy',
-                            'track' => 'CUBE-IT 2026: Utility & Energy',
-                            'color' => '#ECB200',
-                            'initialColor' => '#C99200',
-                            'cardClass' => 'gdg-track-card-ai',
-                            'desc' => 'Clean, affordable baseload power—minus the superpower geopolitics.',
-                        ],
-                        [
-                            'key' => 'connectivity',
-                            'slug' => 'beyond-connectivity',
-                            'title' => 'Beyond Connectivity',
-                            'track' => 'CUBE-IT 2026: Beyond Connectivity',
-                            'color' => '#EA4335',
-                            'cardClass' => 'gdg-track-card-6g',
-                            'desc' => 'Light-speed data—even when the entire campus connects at once.',
-                        ],
-                        [
-                            'key' => 'orbit',
-                            'slug' => 'earth-orbit',
-                            'title' => 'Earth Orbit',
-                            'track' => 'CUBE-IT 2026: Earth Orbit',
-                            'color' => '#34A853',
-                            'cardClass' => 'gdg-track-card-leo',
-                            'desc' => 'The cloud was a metaphor—until we actually put servers in orbit.',
-                        ],
-                    ];
-                @endphp
+    @if ($pillarTracks->isNotEmpty())
+        <section
+            class="py-5 border-bottom"
+            id="event-tracks"
+            style="border-color: var(--cube-border) !important;"
+        >
+            <div class="container gdg-catalog-container">
+                <div class="row g-3">
+                    @php
+                        $cardClasses = [
+                            'computing' => 'gdg-track-card-quantum',
+                            'utility-energy' => 'gdg-track-card-ai',
+                            'beyond-connectivity' => 'gdg-track-card-6g',
+                            'earth-orbit' => 'gdg-track-card-leo',
+                        ];
+                    @endphp
 
-                @foreach ($pillars as $pillar)
-                    <div class="col-12 col-sm-6 col-lg-3">
-                        <a
-                            href="{{ route('catalog.index', ['tracks' => $pillar['slug']]) }}#catalog"
-                            class="gdg-track-card {{ $pillar['cardClass'] }} js-pillar-filter"
-                            data-track-slug="{{ $pillar['slug'] }}"
-                        >
-                            <div class="gdg-track-content">
-                                <div class="d-flex align-items-baseline gap-2 mb-2">
-                                    <span
-                                        class="gdg-track-dot align-self-center"
-                                        style="background-color: {{ $pillar['color'] }};"
-                                    ></span>
-                                    <h2 class="h6 mb-0 fw-semibold">
-                                        @php
-                                            $initialColor = $pillar['initialColor'] ?? $pillar['color'];
-                                            $firstChar = substr($pillar['title'], 0, 1);
-                                            $restChars = substr($pillar['title'], 1);
-                                        @endphp
+                    @foreach ($pillarTracks as $pillar)
+                        @php
+                            $cardClass = $cardClasses[$pillar->slug] ?? '';
+                            $initialColor = strtolower($pillar->accent_color) === '#ecb200'
+                                ? '#C99200'
+                                : $pillar->accent_color;
+                            $firstChar = substr($pillar->short_name, 0, 1);
+                            $restChars = substr($pillar->short_name, 1);
+                        @endphp
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <a
+                                href="{{ route('catalog.index', ['tracks' => $pillar->slug]) }}#catalog"
+                                class="gdg-track-card {{ $cardClass }} js-pillar-filter"
+                                data-track-slug="{{ $pillar->slug }}"
+                            >
+                                <div class="gdg-track-content">
+                                    <div class="d-flex align-items-baseline gap-2 mb-2">
                                         <span
-                                            class="cube-initial"
-                                            style="color: {{ $initialColor }};"
-                                        >{{ $firstChar }}</span>{{ $restChars }}
-                                    </h2>
+                                            class="gdg-track-dot align-self-center"
+                                            style="background-color: {{ $pillar->accent_color }};"
+                                        ></span>
+                                        <h2 class="h6 mb-0 fw-semibold">
+                                            <span
+                                                class="cube-initial"
+                                                style="color: {{ $initialColor }};"
+                                            >{{ $firstChar }}</span>{{ $restChars }}
+                                        </h2>
+                                    </div>
+                                    <p class="small text-muted mb-0 pe-4">{{ $pillar->slogan }}</p>
                                 </div>
-                                <p class="small text-muted mb-0 pe-4">{{ $pillar['desc'] }}</p>
-                            </div>
 
-                            @if ($pillar['key'] === 'computing')
-                                <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                                    <ellipse
-                                        cx="40" cy="40" rx="30" ry="12"
-                                        transform="rotate(30 40 40)"
-                                        stroke="#4285F4" stroke-width="3.5"
-                                    />
-                                    <ellipse
-                                        cx="40" cy="40" rx="30" ry="12"
-                                        transform="rotate(-30 40 40)"
-                                        stroke="#4285F4" stroke-width="3.5"
-                                    />
-                                    <ellipse
-                                        cx="40" cy="40" rx="30" ry="12"
-                                        transform="rotate(90 40 40)"
-                                        stroke="#4285F4" stroke-width="3.5"
-                                    />
-                                    <circle cx="40" cy="40" r="6" fill="#4285F4"/>
-                                </svg>
-                            @elseif ($pillar['key'] === 'utility')
-                                <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                                    <circle cx="40" cy="40" r="28" stroke="#C99200" stroke-width="3.2"/>
-                                    <circle cx="40" cy="40" r="6" fill="#C99200"/>
-                                    <path d="M40 16L48 30H32L40 16Z" fill="#C99200"/>
-                                    <path d="M19 52L34 45L26 59L19 52Z" fill="#C99200"/>
-                                    <path d="M61 52L54 59L46 45L61 52Z" fill="#C99200"/>
-                                </svg>
-                            @elseif ($pillar['key'] === 'connectivity')
-                                <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                                    <circle cx="40" cy="42" r="5" fill="#EA4335"/>
-                                    <path
-                                        d="M40 47V68M30 68H50"
-                                        stroke="#EA4335" stroke-width="3.5" stroke-linecap="round"
-                                    />
-                                    <path
-                                        d="M27 30C34 23 46 23 53 30"
-                                        stroke="#EA4335" stroke-width="3.5" stroke-linecap="round"
-                                    />
-                                    <path
-                                        d="M18 22C30 10 50 10 62 22"
-                                        stroke="#EA4335" stroke-width="3.5" stroke-linecap="round"
-                                    />
-                                    <path
-                                        d="M27 54C21 47 21 37 27 30"
-                                        stroke="#EA4335" stroke-width="3" stroke-linecap="round"
-                                    />
-                                    <path
-                                        d="M53 54C59 47 59 37 53 30"
-                                        stroke="#EA4335" stroke-width="3" stroke-linecap="round"
-                                    />
-                                </svg>
-                            @else
-                                <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                                    <circle cx="40" cy="42" r="18" stroke="#34A853" stroke-width="3.5"/>
-                                    <ellipse
-                                        cx="40" cy="42" rx="33" ry="11"
-                                        transform="rotate(-24 40 42)"
-                                        stroke="#34A853" stroke-width="3.2"
-                                    />
-                                    <rect
-                                        x="57" y="18" width="12" height="8" rx="2"
-                                        transform="rotate(-24 57 18)"
-                                        fill="#34A853"
-                                    />
-                                    <path d="M28 42H52M40 24C34 30 34 54 40 60" stroke="#34A853" stroke-width="2.2"/>
-                                </svg>
-                            @endif
-                        </a>
-                    </div>
-                @endforeach
+                                @if ($pillar->slug === 'computing')
+                                    <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                                        <ellipse
+                                            cx="40" cy="40" rx="30" ry="12"
+                                            transform="rotate(30 40 40)"
+                                            stroke="#4285F4" stroke-width="3.5"
+                                        />
+                                        <ellipse
+                                            cx="40" cy="40" rx="30" ry="12"
+                                            transform="rotate(-30 40 40)"
+                                            stroke="#4285F4" stroke-width="3.5"
+                                        />
+                                        <ellipse
+                                            cx="40" cy="40" rx="30" ry="12"
+                                            transform="rotate(90 40 40)"
+                                            stroke="#4285F4" stroke-width="3.5"
+                                        />
+                                        <circle cx="40" cy="40" r="6" fill="#4285F4"/>
+                                    </svg>
+                                @elseif ($pillar->slug === 'utility-energy')
+                                    <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                                        <circle cx="40" cy="40" r="28" stroke="#C99200" stroke-width="3.2"/>
+                                        <circle cx="40" cy="40" r="6" fill="#C99200"/>
+                                        <path d="M40 16L48 30H32L40 16Z" fill="#C99200"/>
+                                        <path d="M19 52L34 45L26 59L19 52Z" fill="#C99200"/>
+                                        <path d="M61 52L54 59L46 45L61 52Z" fill="#C99200"/>
+                                    </svg>
+                                @elseif ($pillar->slug === 'beyond-connectivity')
+                                    <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                                        <circle cx="40" cy="42" r="5" fill="#EA4335"/>
+                                        <path
+                                            d="M40 47V68M30 68H50"
+                                            stroke="#EA4335" stroke-width="3.5" stroke-linecap="round"
+                                        />
+                                        <path
+                                            d="M27 30C34 23 46 23 53 30"
+                                            stroke="#EA4335" stroke-width="3.5" stroke-linecap="round"
+                                        />
+                                        <path
+                                            d="M18 22C30 10 50 10 62 22"
+                                            stroke="#EA4335" stroke-width="3.5" stroke-linecap="round"
+                                        />
+                                        <path
+                                            d="M27 54C21 47 21 37 27 30"
+                                            stroke="#EA4335" stroke-width="3" stroke-linecap="round"
+                                        />
+                                        <path
+                                            d="M53 54C59 47 59 37 53 30"
+                                            stroke="#EA4335" stroke-width="3" stroke-linecap="round"
+                                        />
+                                    </svg>
+                                @elseif ($pillar->slug === 'earth-orbit')
+                                    <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                                        <circle cx="40" cy="42" r="18" stroke="#34A853" stroke-width="3.5"/>
+                                        <ellipse
+                                            cx="40" cy="42" rx="33" ry="11"
+                                            transform="rotate(-24 40 42)"
+                                            stroke="#34A853" stroke-width="3.2"
+                                        />
+                                        <rect
+                                            x="57" y="18" width="12" height="8" rx="2"
+                                            transform="rotate(-24 57 18)"
+                                            fill="#34A853"
+                                        />
+                                        <path
+                                            d="M28 42H52M40 24C34 30 34 54 40 60"
+                                            stroke="#34A853" stroke-width="2.2"
+                                        />
+                                    </svg>
+                                @else
+                                    <svg class="gdg-track-watermark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                                        <rect
+                                            x="18" y="18" width="44" height="44" rx="10"
+                                            stroke="{{ $pillar->accent_color }}" stroke-width="3.5"
+                                        />
+                                        <circle
+                                            cx="40" cy="40" r="10"
+                                            stroke="{{ $pillar->accent_color }}" stroke-width="3.5"
+                                        />
+                                    </svg>
+                                @endif
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     {{-- Catalog Section --}}
     <section class="gdg-catalog-section py-5" id="catalog" data-catalog-url="{{ route('catalog.index') }}">
@@ -282,7 +268,7 @@
                         >
                             @foreach ($trackSlugs as $trackSlug => $trackOption)
                                 @php
-                                    $accent = \App\Models\Merchandise::TRACK_ACCENTS[$trackOption] ?? '#4285F4';
+                                    $accent = $trackAccents[$trackOption] ?? '#4285F4';
                                     $checkboxId = 'trackOption-'.$trackSlug;
                                 @endphp
                                 <label class="gdg-multiselect-option" for="{{ $checkboxId }}">

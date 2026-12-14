@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\HandlesImageUpload;
 use App\Http\Requests\MerchandiseRequest;
+use App\Models\EventTrack;
 use App\Models\Merchandise;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
@@ -22,7 +23,7 @@ class AdminMerchandiseController extends Controller
     {
         $merchandises = Merchandise::orderBy('id_barang')->get();
         $categories = Merchandise::CATEGORIES;
-        $tracks = Merchandise::EVENT_TRACKS;
+        $tracks = EventTrack::trackNames();
 
         return view('admin.merchandises.index', compact('merchandises', 'categories', 'tracks'));
     }
@@ -30,7 +31,7 @@ class AdminMerchandiseController extends Controller
     public function create(): View
     {
         $categories = Merchandise::CATEGORIES;
-        $tracks = Merchandise::EVENT_TRACKS;
+        $tracks = EventTrack::trackNames();
         $suggestedId = $this->generateNextItemCode();
 
         return view('admin.merchandises.create', compact('categories', 'tracks', 'suggestedId'));

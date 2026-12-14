@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminEventTrackController;
 use App\Http\Controllers\AdminMerchandiseController;
 use App\Http\Controllers\CatalogController;
 use Illuminate\Support\Facades\Route;
@@ -33,4 +34,5 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function (): v
 
     Route::get('merchandises/pdf', [AdminMerchandiseController::class, 'exportPdf'])->name('merchandises.pdf');
     Route::resource('merchandises', AdminMerchandiseController::class)->except(['show', 'edit']);
+    Route::resource('tracks', AdminEventTrackController::class)->except(['create', 'show', 'edit']);
 });

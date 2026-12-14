@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\EventTrack;
 use App\Models\Merchandise;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,7 +22,8 @@ class CatalogController extends Controller
     public function index(Request $request): View|JsonResponse
     {
         $search = trim((string) $request->query('q', ''));
-        $selectedTracks = $this->resolveSelectedTracks($request);
+        $trackSlugs = EventTrack::slugMap();
+        $selectedTracks = $this->resolveSelectedTracks($request, $trackSlugs);
         $perPage = $this->resolvePerPage($request);
 
         $merchandises = Merchandise::query()
@@ -43,11 +45,24 @@ class CatalogController extends Controller
             ]);
         }
 
-        $trackSlugs = Merchandise::TRACK_SLUGS;
+        $trackAccents = EventTrack::accentMap();
+        $pillarTracks = EventTrack::where('show_as_pillar', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         return view(
             'catalog.index',
-            compact('merchandises', 'trackSlugs', 'search', 'selectedTracks', 'perPage', 'perPageOptions'),
+            compact(
+                'merchandises',
+                'trackSlugs',
+                'trackAccents',
+                'pillarTracks',
+                'search',
+                'selectedTracks',
+                'perPage',
+                'perPageOptions',
+            ),
         );
     }
 
@@ -61,12 +76,13 @@ class CatalogController extends Controller
     }
 
     /**
-     * Parsing parameter `tracks` (slug dipisah koma seperti `?tracks=quantum-computing,6g-network-fair`)
+     * Parsing parameter `tracks` (slug dipisah koma seperti `?tracks=computing,earth-orbit`)
      * serta dukungan fallback untuk parameter `track` tunggal.
      *
+     * @param  array<string, string>  $trackSlugs
      * @return list<string>
      */
-    private function resolveSelectedTracks(Request $request): array
+    private function resolveSelectedTracks(Request $request, array $trackSlugs): array
     {
         $rawTokens = [];
         $tracksParam = $request->query('tracks');
@@ -86,16 +102,18 @@ class CatalogController extends Controller
             $rawTokens[] = $singleTrack;
         }
 
+        $validNames = array_values($trackSlugs);
         $resolved = [];
+
         foreach ($rawTokens as $token) {
             $clean = trim($token);
             if ($clean === '') {
                 continue;
             }
 
-            if (isset(Merchandise::TRACK_SLUGS[$clean])) {
-                $resolved[] = Merchandise::TRACK_SLUGS[$clean];
-            } elseif (in_array($clean, Merchandise::EVENT_TRACKS, true)) {
+            if (isset($trackSlugs[$clean])) {
+                $resolved[] = $trackSlugs[$clean];
+            } elseif (in_array($clean, $validNames, true)) {
                 $resolved[] = $clean;
             }
         }
