@@ -81,7 +81,12 @@ body {
     background-color: var(--unpam-gold);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .gdg-nav-link::after {
+        transition: transform 0.25s ease;
+    }
 }
 
 .gdg-nav-link:hover,
@@ -158,9 +163,9 @@ body {
 
 .gdg-hero-pill {
     display: inline-block;
-    background-color: rgba(236, 178, 0, 0.16);
-    border: 1px solid rgba(236, 178, 0, 0.45);
-    color: #FFD966;
+    background-color: #162B66;
+    border: 1px solid var(--unpam-gold);
+    color: #FFE082;
     letter-spacing: 0.08em;
 }
 
@@ -230,11 +235,17 @@ body {
     color: inherit;
     display: block;
     height: 100%;
-    transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.gdg-track-card:hover {
-    transform: translateY(-2px);
+@media (prefers-reduced-motion: no-preference) {
+    .gdg-track-card {
+        transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .gdg-track-card:hover {
+        transform: translateY(-2px);
+    }
 }
 
 .gdg-track-card-quantum {
@@ -285,12 +296,20 @@ body {
     height: 86px;
     opacity: 0.14;
     pointer-events: none;
-    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .gdg-track-card:hover .gdg-track-watermark {
     opacity: 0.22;
-    transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .gdg-track-watermark {
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .gdg-track-card:hover .gdg-track-watermark {
+        transform: scale(1.06);
+    }
 }
 
 .gdg-track-content {
@@ -490,18 +509,18 @@ body {
 }
 
 .badge-stock-ok {
-    background-color: rgba(0, 138, 0, 0.12);
-    color: var(--cube-green-badge);
+    background-color: #DCFCE7;
+    color: #166534;
 }
 
 .badge-stock-low {
-    background-color: rgba(236, 178, 0, 0.22);
-    color: #8A6500;
+    background-color: #FEF3C7;
+    color: #713F12;
 }
 
 .badge-stock-out {
-    background-color: rgba(227, 0, 15, 0.12);
-    color: var(--cube-red-badge);
+    background-color: #FEE2E2;
+    color: #991B1B;
 }
 
 /* Bottom CTA Banner (UNPAM Navy Gradient + Gold Top Border) */

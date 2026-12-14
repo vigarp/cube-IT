@@ -80,7 +80,6 @@
                         placeholder="Masukkan username"
                         autocomplete="username"
                         required
-                        autofocus
                     >
                     @error('username')
                         <div class="invalid-feedback">{{ $message }}</div>
