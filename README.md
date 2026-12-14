@@ -1,5 +1,7 @@
 # CUBE-IT 2026 — Official Tech Expo & Merch Catalog
 
+**Live Demo:** https://cube-it.vigarp.web.id
+
 Aplikasi web **CUBE-IT 2026** berbasis Laravel untuk katalog resmi merchandise pameran teknologi Fakultas Ilmu Komputer (FILKOM) Universitas Pamulang (*inspired from Google Developer Groups (GDG)*). Project ini terdiri dari dua bagian halaman utama, yaitu **halaman publik** (tanpa login) untuk menampilkan katalog merchandise beserta pencarian dan filter dinamis, serta **halaman admin** (wajib login) untuk manajemen konten data merchandise dan cetak laporan PDF.
 
 ---
