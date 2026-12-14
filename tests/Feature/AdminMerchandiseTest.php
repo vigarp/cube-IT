@@ -89,12 +89,6 @@ class AdminMerchandiseTest extends TestCase
         $uploadedFullPath = public_path(ltrim($created->gambar, '/'));
         $this->assertFileExists($uploadedFullPath);
 
-        $this->get(route('admin.merchandises.show', $created))
-            ->assertOk()
-            ->assertSee('Hoodie Quantum Dev');
-
-        $this->get(route('admin.merchandises.edit', $created))->assertOk();
-
         $updateResponse = $this->put(route('admin.merchandises.update', $created), [
             'id_barang' => 'MRC-099',
             'nama_barang' => 'Hoodie Quantum Dev V2',

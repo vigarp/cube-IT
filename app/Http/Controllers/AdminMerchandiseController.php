@@ -21,8 +21,10 @@ class AdminMerchandiseController extends Controller
     public function index(): View
     {
         $merchandises = Merchandise::orderBy('id_barang')->get();
+        $categories = Merchandise::CATEGORIES;
+        $tracks = Merchandise::EVENT_TRACKS;
 
-        return view('admin.merchandises.index', compact('merchandises'));
+        return view('admin.merchandises.index', compact('merchandises', 'categories', 'tracks'));
     }
 
     public function create(): View
@@ -45,19 +47,6 @@ class AdminMerchandiseController extends Controller
         return redirect()
             ->route(self::ROUTE_INDEX)
             ->with('success', 'Data merchandise berhasil ditambahkan.');
-    }
-
-    public function show(Merchandise $merchandise): View
-    {
-        return view('admin.merchandises.show', compact('merchandise'));
-    }
-
-    public function edit(Merchandise $merchandise): View
-    {
-        $categories = Merchandise::CATEGORIES;
-        $tracks = Merchandise::EVENT_TRACKS;
-
-        return view('admin.merchandises.edit', compact('merchandise', 'categories', 'tracks'));
     }
 
     public function update(MerchandiseRequest $request, Merchandise $merchandise): RedirectResponse

@@ -32,5 +32,5 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function (): v
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::get('merchandises/pdf', [AdminMerchandiseController::class, 'exportPdf'])->name('merchandises.pdf');
-    Route::resource('merchandises', AdminMerchandiseController::class);
+    Route::resource('merchandises', AdminMerchandiseController::class)->except(['show', 'edit']);
 });
