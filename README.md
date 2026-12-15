@@ -44,7 +44,8 @@ Aplikasi web **CUBE-IT 2026** berbasis Laravel untuk katalog resmi merchandise p
 
 ### 2. Panel & Dashboard Admin (`/admin`)
 - **Dashboard (`/admin`):** Ringkasan total jenis merchandise, total stok tersedia, stok menipis / sold out, estimasi nilai inventaris, serta daftar merchandise terbaru dengan pagination dan opsi per halaman (`5`, `10`, `100`).
-- **Data Merchandise (`/admin/merchandises`):** CRUD lengkap (`index`, `create`, `store`, `show`, `edit`, `update`, `destroy`) dengan tabel **DataTables** (`5`, `10`, `100` entri per halaman), upload gambar produk, dan **Export PDF** (`/admin/merchandises/pdf`, A4 landscape).
+- **Data Merchandise (`/admin/merchandises`):** CRUD merchandise dengan tabel **DataTables** (`5`, `10`, `100` entri per halaman), **Edit via Modal Bootstrap**, upload gambar produk, dan **Export PDF** (`/admin/merchandises/pdf`, A4 landscape).
+- **Event Tracks (`/admin/tracks`):** CRUD kategori Event Tracks berbasis **DataTables + Modal Bootstrap** (Tambah & Edit) untuk mengatur nama track, slug URL, slogan, warna aksen, urutan, serta sinkronisasi otomatis nama track pada data merchandise.
 
 ### 3. Autentikasi & Keamanan
 - **Login Admin Manual berbasis Session** (`/admin/login`, `/admin/logout`) menggunakan kolom `username` dan `password` pada tabel `users` dengan `Auth::attempt()`, regenerasi session, dan CSRF token (tanpa Filament, Livewire, Jetstream, Breeze, Nova, atau Voyager).
@@ -59,7 +60,7 @@ Aplikasi web **CUBE-IT 2026** berbasis Laravel untuk katalog resmi merchandise p
 
 ## Struktur Database
 
-Skema database (`db_uas_251011700088`) terdiri dari 2 tabel domain utama (ditambah tabel bawaan Laravel seperti `migrations`, `sessions`, `cache`, dan `jobs`):
+Skema database (`db_uas_251011700088`) terdiri dari 3 tabel domain utama (ditambah tabel bawaan Laravel seperti `migrations`, `sessions`, `cache`, dan `jobs`):
 
 ```mermaid
 erDiagram
@@ -69,6 +70,18 @@ erDiagram
         string username UK
         string email UK
         string password
+        timestamps created_at_updated_at
+    }
+
+    event_tracks {
+        bigint id PK
+        string name UK
+        string short_name
+        string slug UK
+        string slogan
+        string accent_color
+        boolean show_as_pillar
+        int sort_order
         timestamps created_at_updated_at
     }
 
@@ -149,6 +162,31 @@ erDiagram
 - **URL Login:** `/admin/login`
 - **Username:** `admin`
 - **Password:** `password`
+
+---
+
+## Arsitektur CI/CD & Auto-Deployment
+
+Aplikasi ini menerapkan alur **CI/CD berbasis Immutable Docker Container** dengan **GitHub Actions**, **GitHub Container Registry (GHCR)**, dan **Docker Compose + Traefik HTTPS** di VPS pribadi:
+
+```mermaid
+flowchart LR
+    A["Local (git push main)"] --> B["GitHub Repo"]
+    B --> C["GitHub Actions Runner"]
+    C -->|"1. Build Dockerfile"| D["GHCR (ghcr.io/vigarp/cube-it:latest)"]
+    C -->|"2. SSH Deploy"| E["VPS Glasgow (Docker Engine)"]
+    D -->|"3. docker compose pull"| E
+    E -->|"4. ENTRYPOINT: entrypoint.sh"| F["https://cube-it.vigarp.web.id"]
+```
+
+### Peran Masing-Masing Komponen
+
+| Komponen | Kapan Berjalan | Fungsi Utama |
+| :--- | :--- | :--- |
+| **`Dockerfile`** | *Build time* (`docker build`) | Merakit image multi-stage: build Vite (`node:22-alpine`), install dependensi produksi (`composer:2`), dan runtime non-root `php:8.4-apache` (`USER www-data`, port `8080`). |
+| **`.github/workflows/docker.yml`** | Setiap `git push` ke `main` | Orkestrator CI/CD: mem-build image di GitHub Runner (dengan layer cache `type=gha`), mendorong image ke **GHCR**, lalu terhubung via SSH ke VPS untuk memicu deploy. |
+| **GHCR (`ghcr.io`)** | Penyimpanan artefak image | Menyimpan image Docker hasil build (`latest` & `sha-<commit>`) agar VPS tidak terbebani proses build dan mendukung rollback cepat. |
+| **`docker/entrypoint.sh`** | *Runtime* (setiap container start) | Dijalankan otomatis oleh Docker Engine (`ENTRYPOINT`): menunggu MySQL siap, menjalankan `php artisan migrate --force` (inkremental tanpa menghapus data lama), seeding awal kondisional jika tabel kosong, membangun cache Laravel (`config/route/view:cache`), lalu menjalankan Apache (`exec apache2-foreground`). |
 
 ---
 
